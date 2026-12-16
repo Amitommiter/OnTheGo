@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.firebase/
+*.local
+.env*
+!.env.example
