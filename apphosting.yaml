@@ -1,0 +1,2 @@
+# App Hosting can infer the Next.js build and start commands from package.json.
+# Runtime settings will be added only when the application needs them.
