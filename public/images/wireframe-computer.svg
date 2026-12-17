@@ -1,0 +1,159 @@
+<svg class="computer-svg" viewBox="400 40 800 860" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><style>.wf-outer{fill:none;stroke:#5effa8;stroke-width:1.9}.wf-mid{fill:none;stroke:#3ce88e;stroke-width:1.15;stroke-opacity:.72}.wf-fine{fill:none;stroke:#3ce88e;stroke-width:.8;stroke-opacity:.42}.wf-mesh{fill:none;stroke:#3ce88e;stroke-width:.65;stroke-opacity:.22}</style>
+          <filter id="neonBloom" x="-15%" y="-15%" width="130%" height="130%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur2" />
+            <feColorMatrix in="blur2" type="matrix"
+              values="0 0 0 0 0.15
+                      0 1 0 0 0.95
+                      0 0 0 0 0.55
+                      0 0 0 0.42 0" result="coloredBlur" />
+            <feMerge>
+              <feMergeNode in="coloredBlur" />
+              <feMergeNode in="blur1" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#000000" stop-opacity="0.92" />
+            <stop offset="68%" stop-color="#020805" stop-opacity="0.6" />
+            <stop offset="100%" stop-color="#020504" stop-opacity="0" />
+          </radialGradient>
+
+          <linearGradient id="casingDark" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#071910" stop-opacity="0.9" />
+            <stop offset="50%" stop-color="#04100a" stop-opacity="0.94" />
+            <stop offset="100%" stop-color="#020805" stop-opacity="0.97" />
+          </linearGradient>
+
+          <linearGradient id="casingTopLid" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0a2417" stop-opacity="0.74" />
+            <stop offset="100%" stop-color="#04120b" stop-opacity="0.94" />
+          </linearGradient>
+
+          <linearGradient id="recessedDark" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#020a06" stop-opacity="0.96" />
+            <stop offset="100%" stop-color="#061a10" stop-opacity="0.86" />
+          </linearGradient>
+
+          <radialGradient id="crtPhosphor" cx="48%" cy="46%" r="58%">
+            <stop offset="0%" stop-color="#134527" />
+            <stop offset="48%" stop-color="#082414" />
+            <stop offset="84%" stop-color="#031008" />
+            <stop offset="100%" stop-color="#010603" />
+          </radialGradient>
+        </defs>
+
+        
+        <ellipse cx="800" cy="892" rx="410" ry="20" fill="url(#floorShadow)" />
+
+        
+        <g filter="url(#neonBloom)">
+          
+          <path d="M 458,886 L 516,886 L 510,896 Q 487,899 464,896 Z" fill="#020805" class="wf-mid" />
+          <path d="M 1084,886 L 1142,886 L 1136,896 Q 1113,899 1090,896 Z" fill="#020805" class="wf-mid" />
+
+          
+          <polygon points="488,690 1112,690 1184,750 416,750" fill="url(#casingTopLid)" class="wf-outer" />
+          <g class="wf-mesh">
+            <line x1="488" y1="690" x2="625" y2="750" />
+            <line x1="1112" y1="690" x2="975" y2="750" />
+            <line x1="416" y1="750" x2="650" y2="690" />
+            <line x1="1184" y1="750" x2="950" y2="690" />
+            <line x1="452" y1="720" x2="1148" y2="720" />
+          </g>
+          <ellipse cx="800" cy="730" rx="195" ry="12" fill="rgba(0, 0, 0, 0.65)" />
+
+          
+          <rect x="406" y="833" width="10" height="16" rx="2" fill="#04150c" class="wf-mid" />
+
+          
+          <rect x="414" y="750" width="772" height="136" rx="10" fill="url(#casingDark)" class="wf-outer" />
+          <rect x="424" y="760" width="752" height="116" rx="5" fill="url(#recessedDark)" class="wf-mid" />
+
+          <g class="wf-mesh">
+            <line x1="414" y1="750" x2="424" y2="760" />
+            <line x1="1186" y1="750" x2="1176" y2="760" />
+            <line x1="414" y1="886" x2="424" y2="876" />
+            <line x1="1186" y1="886" x2="1176" y2="876" />
+            <line x1="424" y1="760" x2="668" y2="876" />
+            <line x1="668" y1="760" x2="424" y2="876" />
+          </g>
+
+          
+          <rect x="464" y="776" width="32" height="24" rx="1.5" fill="rgba(4, 18, 10, 0.9)" class="wf-mid" />
+          <rect x="462" y="818" width="28" height="44" rx="2" fill="#020a06" class="wf-mid" />
+          <rect x="467" y="823" width="18" height="34" rx="1" fill="#061d11" class="wf-mid" />
+          <line class="wf-mid" x1="476" y1="827" x2="476" y2="835" />
+          <circle class="wf-mid" cx="476" cy="849" r="3" />
+
+          <g fill="#010603" class="wf-mid">
+            <rect x="502" y="818" width="6" height="44" rx="2" />
+            <rect x="515" y="818" width="6" height="44" rx="2" />
+            <rect x="528" y="818" width="6" height="44" rx="2" />
+            <rect x="541" y="818" width="6" height="44" rx="2" />
+            <rect x="554" y="818" width="6" height="44" rx="2" />
+            <rect x="567" y="818" width="6" height="44" rx="2" />
+            <rect x="580" y="818" width="6" height="44" rx="2" />
+            <rect x="593" y="818" width="6" height="44" rx="2" />
+          </g>
+
+          <rect x="616" y="818" width="28" height="44" rx="2" fill="#020a06" class="wf-mid" />
+          <rect x="621" y="824" width="18" height="32" rx="1" fill="#061d11" class="wf-mid" />
+
+          
+          <rect x="674" y="764" width="478" height="108" rx="3" fill="#020905" class="wf-outer" />
+          <g>
+            <rect x="684" y="772" width="224" height="92" rx="2" fill="url(#casingDark)" class="wf-mid" />
+            <rect x="694" y="809" width="204" height="11" fill="#010402" class="wf-mid" />
+            <rect x="768" y="784" width="56" height="60" rx="2" fill="#04160d" class="wf-outer" />
+            <line class="wf-mid" x1="768" y1="814" x2="824" y2="814" />
+            <circle cx="722" cy="849" r="4.5" fill="#0c3a21" class="wf-mid" />
+            <rect x="860" y="844" width="24" height="10" rx="1" fill="#051a0f" class="wf-mid" />
+          </g>
+          <g>
+            <rect x="918" y="772" width="224" height="92" rx="2" fill="url(#casingDark)" class="wf-mid" />
+            <rect x="928" y="809" width="204" height="11" fill="#010402" class="wf-mid" />
+            <rect x="1002" y="784" width="56" height="60" rx="2" fill="#04160d" class="wf-outer" />
+            <line class="wf-mid" x1="1002" y1="814" x2="1058" y2="814" />
+            <circle cx="956" cy="849" r="4.5" fill="#0c3a21" class="wf-mid" />
+            <rect x="1094" y="844" width="24" height="10" rx="1" fill="#051a0f" class="wf-mid" />
+          </g>
+
+          
+          <polygon points="685,686 915,686 935,708 665,708" fill="#030d07" class="wf-mid" />
+          <path d="M 642,706 L 958,706 L 976,728 Q 978,735 968,735 L 632,735 Q 622,735 624,728 Z" fill="url(#casingDark)" class="wf-outer" />
+          <line class="wf-mid" x1="628" y1="726" x2="972" y2="726" />
+
+          
+          <polygon points="512,684 1088,684 1072,704 528,704" fill="url(#casingDark)" class="wf-mid" />
+          <circle cx="980" cy="694" r="2.2" fill="#42f59b" class="wf-mid" />
+          <circle cx="994" cy="694" r="2.2" class="wf-mid" />
+          <rect x="1018" y="689" width="22" height="10" rx="1.5" fill="#04150c" class="wf-mid" />
+
+          <rect x="436" y="58" width="728" height="626" rx="24" fill="url(#casingDark)" class="wf-outer" />
+          <rect x="448" y="70" width="704" height="602" rx="18" class="wf-mid" />
+          <rect x="470" y="96" width="660" height="552" rx="14" fill="url(#recessedDark)" class="wf-mid" />
+
+          
+          <g class="wf-mesh">
+            <line x1="442" y1="64" x2="474" y2="100" />
+            <line x1="1158" y1="64" x2="1126" y2="100" />
+            <line x1="442" y1="678" x2="474" y2="642" />
+            <line x1="1158" y1="678" x2="1126" y2="642" />
+            <line x1="800" y1="58" x2="800" y2="96" />
+            <line x1="800" y1="648" x2="800" y2="684" />
+            <line x1="436" y1="371" x2="470" y2="371" />
+            <line x1="1130" y1="371" x2="1164" y2="371" />
+          </g>
+
+          
+          <path
+            d="M 526,138 Q 800,120 1074,138 Q 1118,144 1122,192 Q 1134,376 1122,560 Q 1118,608 1074,614 Q 800,632 526,614 Q 482,608 478,560 Q 466,376 478,192 Q 482,144 526,138 Z"
+            fill="url(#crtPhosphor)"
+            stroke="#52f59f"
+            stroke-width="2"
+          />
+        </g>
+      </svg>
