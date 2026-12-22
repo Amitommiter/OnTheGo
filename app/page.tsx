@@ -1,7 +1,10 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import AmbientPlayer from './ambient-player'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { onAuthStateChanged, User } from 'firebase/auth'
+import { auth } from '../lib/firebase'
 
 const terminalCode = [
   '#include <stdio.h>',
@@ -17,20 +20,34 @@ const terminalCode = [
 ]
 
 export default function HomePage() {
+  const router = useRouter()
+  const [authUser, setAuthUser] = useState<User | null>(null)
   const [poweredOn, setPoweredOn] = useState(false)
   const [started, setStarted] = useState(false)
+  const [skipIntro, setSkipIntro] = useState(false)
+  const [restoringView, setRestoringView] = useState(true)
   const [command, setCommand] = useState('')
   const [commandError, setCommandError] = useState('')
   const commandInput = useRef<HTMLInputElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
 
+  useEffect(() => onAuthStateChanged(auth, (currentUser) => setAuthUser(currentUser)), [])
+
   useEffect(() => {
     if (poweredOn && !started) commandInput.current?.focus({ preventScroll: true })
   }, [poweredOn, started])
 
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('view') === 'workspace') {
+      setSkipIntro(true)
+      setStarted(true)
+      window.history.replaceState({}, '', '/')
+    }
+    setRestoringView(false)
+  }, [])
+
   return (
-    <main className={started ? 'experience entered' : 'experience'}>
-      <AmbientPlayer poweredOn={poweredOn} />
+    <main className={`${started ? 'experience entered' : 'experience'}${skipIntro ? ' skip-intro' : ''}`} style={restoringView ? { visibility: 'hidden' } : undefined}>
       <section className="intro" aria-label="OnTheGo">
         <div
           className={`terminal-scene ${poweredOn ? 'is-on' : 'is-off'}`}
@@ -88,9 +105,12 @@ export default function HomePage() {
               className="terminal-command"
               onSubmit={(event) => {
                 event.preventDefault()
-                      if (!poweredOn) return
+                if (!poweredOn) return
                 if (command.trim().toLowerCase() === 'start') {
-                  setStarted(true)
+                  const emailNeedsVerification = authUser?.providerData.some((provider) => provider.providerId === 'password') && !authUser.emailVerified
+                  if (authUser && !emailNeedsVerification) router.replace('/workspace')
+                  else if (emailNeedsVerification) router.replace('/signin?returnTo=workspace')
+                  else setStarted(true)
                 } else {
                   setCommandError('Type start and press Enter')
                 }
@@ -133,9 +153,9 @@ export default function HomePage() {
       <section className="workspace-preview" id="workspace">
         <header className="workspace-header">
           <span className="workspace-brand">OnTheGo</span>
-          <button className="coming-soon-button" type="button" disabled aria-label="Practice workspace, coming soon">
+          <Link className="coming-soon-button" href="/signin?returnTo=workspace" aria-label="Open sign in for the practice workspace">
             Practice workspace <span>Coming soon</span>
-          </button>
+          </Link>
         </header>
         <div className="workspace-grid">
           <aside className="problem-panel">

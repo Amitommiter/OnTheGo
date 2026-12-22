@@ -1,0 +1,80 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function ownsUserData(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function validDraft() {
+      return request.resource.data.keys().hasOnly([
+          'language',
+          'code',
+          'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'language',
+          'code',
+          'updatedAt'
+        ])
+        && request.resource.data.language in ['cpp', 'java', 'python']
+        && request.resource.data.code is string
+        && request.resource.data.code.size() <= 80000
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validAttempt() {
+      return request.resource.data.keys().hasOnly([
+          'status',
+          'attemptCount',
+          'lastAttemptAt',
+          'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'status',
+          'attemptCount',
+          'lastAttemptAt',
+          'updatedAt'
+        ])
+        && request.resource.data.status == 'attempted'
+        && request.resource.data.attemptCount is int
+        && request.resource.data.attemptCount >= 1
+        && request.resource.data.attemptCount <= 100000
+        && request.resource.data.lastAttemptAt == request.time
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    // Users may read published questions. Only a trusted content workflow
+    // (added in a later phase) may create or edit the problem catalog.
+    match /problems/{problemId} {
+      allow read: if signedIn() && resource.data.status == 'published';
+      allow write: if false;
+    }
+
+    // Every user's data is isolated by their Firebase Authentication UID.
+    match /users/{userId}/drafts/{draftId} {
+      allow read: if ownsUserData(userId);
+      allow create, update: if ownsUserData(userId) && validDraft();
+      allow delete: if ownsUserData(userId);
+    }
+
+    match /users/{userId}/progress/{problemId} {
+      allow read: if ownsUserData(userId);
+      allow create, update: if ownsUserData(userId) && validAttempt();
+      allow delete: if false;
+    }
+
+    // Streak days are read-only from the browser. A trusted backend should
+    // award them later so clients cannot manufacture streak activity.
+    match /users/{userId}/activityDays/{dayId} {
+      allow read: if ownsUserData(userId);
+      allow write: if false;
+    }
+
+    // No other path is accessible unless a later rule explicitly allows it.
+  }
+}
